@@ -5,3 +5,7 @@ terraform state list => show resources list
 terraform state show <resource_name> => show resource detail state
 terraform show => show resource detail of all resources
 terraform destroy => destroy all resources
+terraform fmt => format all tf files
+
+# flags
+-auto-approve: example "terraform apply -auto-approve", "terraform destroy -auto-approve"

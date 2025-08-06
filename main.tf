@@ -65,3 +65,24 @@ resource "aws_security_group" "dev-donation-sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 }
+
+resource "aws_key_pair" "dev-donation-key-pair" {
+  key_name   = "dev-donation-key-pair"
+  public_key = file("~/.ssh/id_rsa.pub")
+}
+
+resource "aws_instance" "dev-donation-ec2" {
+  ami                    = data.aws_ami.ubuntu-22-04.id
+  instance_type          = "t2.micro"
+  key_name               = aws_key_pair.dev-donation-key-pair.key_name
+  vpc_security_group_ids = [aws_security_group.dev-donation-sg.id]
+  subnet_id              = aws_subnet.dev-donation-subnet.id
+
+  root_block_device {
+    volume_size = 10
+  }
+
+  tags = {
+    Name = "dev-donation-ec2"
+  }
+}

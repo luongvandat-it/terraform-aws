@@ -6,6 +6,11 @@ terraform state show <resource_name> => show resource detail state
 terraform show => show resource detail of all resources
 terraform destroy => destroy all resources
 terraform fmt => format all tf files
+terraform console => run terraform console
 
 # flags
--auto-approve: example "terraform apply -auto-approve", "terraform destroy -auto-approve"
+-auto-approve: example => terraform apply -auto-approve
+-var: example => terraform apply -var="host_os=unix"
+-var-file: example => terraform apply -var-file="dev.tfvars"
+-refresh-only: example => terraform apply -refresh-only
+-replace: example => terraform apply -replace="aws_instance.dev-donation-ec2"

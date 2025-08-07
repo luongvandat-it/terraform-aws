@@ -77,6 +77,7 @@ resource "aws_instance" "dev-donation-ec2" {
   key_name               = aws_key_pair.dev-donation-key-pair.key_name
   vpc_security_group_ids = [aws_security_group.dev-donation-sg.id]
   subnet_id              = aws_subnet.dev-donation-subnet.id
+  user_data              = file("userdata.tpl")
 
   root_block_device {
     volume_size = 10
@@ -84,5 +85,15 @@ resource "aws_instance" "dev-donation-ec2" {
 
   tags = {
     Name = "dev-donation-ec2"
+  }
+
+  provisioner "local-exec" {
+    command = templatefile("${var.host_os}-ssh-config.tpl", {
+      hostname     = self.public_ip,
+      user         = "datlv",
+      identifyFile = "~/.ssh/id_rsa"
+    })
+    # interpreter = ["PowerShell", "-Command"]
+    interpreter = var.host_os == "windows" ? ["PowerShell", "-Command"] : ["bash", "-c"]
   }
 }
